@@ -1,19 +1,20 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"><meta name="theme-color" content="#070b09"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shashanka Behera — Product & UI/UX Designer</title>
 <meta name="description" content="Selected product design work by Shashanka Kumar Behera — digital products, healthcare platforms, SaaS and mobile experiences.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<script>try{var t=localStorage.getItem('sb-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
 <div class="ambient"></div>
 <aside class="sidebar">
  <a class="wordmark" href="#home">SB<span>•</span></a>
  <div class="profile">
-  <div class="avatar"><img src="assets/profile-sidebar.png" alt="Shashanka Kumar Behera"></div>
+  <div class="avatar"><img class="pf-night" src="assets/profile-sidebar.png" alt="Shashanka Kumar Behera"><img class="pf-day" src="assets/profile-sidebar-light.png" alt="" aria-hidden="true" loading="lazy"></div>
   <h2>Shashanka<br>Kumar Behera</h2>
   <p>Product & UI/UX Designer<br>India · Working worldwide</p>
  </div>
@@ -21,7 +22,7 @@
  <div class="side-bottom"><small>CONNECT</small><div class="socials"><a href="https://www.linkedin.com/" target="_blank">in</a><a href="https://www.behance.net/" target="_blank">Be</a><a href="https://dribbble.com/" target="_blank">Dr</a></div><small class="copy">© 2026 SHASHANKA</small></div>
 </aside>
 <main id="home">
- <header class="topbar"><span class="availability"><i></i> OPEN TO SELECT PROJECTS</span><button type="button" class="resume" id="resume-open" aria-haspopup="dialog">Resume ↗</button></header>
+ <header class="topbar"><span class="availability"><i></i> OPEN TO SELECT PROJECTS</span><div class="top-actions"><button type="button" class="theme-toggle" aria-label="Switch to day mode" title="Day / night"><svg class="ic-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg><svg class="ic-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 14.6A8.3 8.3 0 0 1 9.4 3.8a8.3 8.3 0 1 0 10.8 10.8z"/></svg></button><button type="button" class="sound-toggle" aria-pressed="true" aria-label="Turn click sounds off" title="Sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M4 9.5h3.2L12 5.6v12.8l-4.8-3.9H4z"/><path class="wave" d="M15.3 9.2a4 4 0 0 1 0 5.6M17.9 6.6a7.6 7.6 0 0 1 0 10.8"/><path class="mute" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button><button type="button" class="resume" id="resume-open" aria-haspopup="dialog">Resume ↗</button></div></header>
  <section class="hero bento">
   <div class="hero-main panel">
    <div class="eyebrow">INDEPENDENT DESIGNER <span>✳</span></div>
@@ -44,5 +45,5 @@
 </main>
 <div class="modal" id="modal"><div class="modal-box"><button class="close" id="close">×</button><div id="modal-content"></div></div></div>
 <div class="resume-modal" id="resume-modal" role="dialog" aria-modal="true" aria-label="Resume"><div class="resume-bar"><span>Resume<b> · Shashanka Kumar Behera</b></span><div class="resume-actions"><a class="resume-dl" href="assets/resume.jpg" download="Shashanka-Behera-Resume.jpg">Download ↓</a><button class="close" id="resume-close" aria-label="Close resume">×</button></div></div><img class="resume-sheet" src="assets/resume.jpg" alt="Resume of Shashanka Kumar Behera, UI/UX Designer" loading="lazy"></div>
-<script src="data.js"></script><script src="app.js"></script><script src="face-mesh.js"></script><script src="bg-wave.js"></script>
+<script src="data.js"></script><script src="app.js"></script><script src="face-mesh.js"></script><script src="bg-wave.js"></script><script src="ui-sound.js"></script><script src="theme.js"></script>
 </body></html>

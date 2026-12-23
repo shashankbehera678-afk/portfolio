@@ -18,6 +18,7 @@
   'use strict';
 
   var GOLD = '214,166,75';           // #D6A64B
+  var GOLD_DAY = '170,120,34';       // deeper gold for the day theme
   var R = 250;                      // lens radius in CSS px
   var STEP = 9;                     // spacing of points along a strand
   var PARALLAX = 0.35;              // field scrolls at 35% of page speed
@@ -138,14 +139,16 @@
       }
     }
 
-    octx.lineWidth = 0.7;
+    var day = document.documentElement.dataset.theme === 'light';
+    var col = day ? GOLD_DAY : GOLD, am = day ? 1.5 : 1;      // day: deeper gold, a bit stronger, so it reads on the light page
+    octx.lineWidth = day ? 0.8 : 0.7;
     for (var b2 = 0; b2 < 4; b2++) {
-      octx.strokeStyle = 'rgba(' + GOLD + ',' + LINE_A[b2] + ')';
+      octx.strokeStyle = 'rgba(' + col + ',' + Math.min(1, LINE_A[b2] * am) + ')';
       octx.stroke(lines[b2]);
-      octx.fillStyle = 'rgba(' + GOLD + ',' + DOT_A[b2] + ')';
+      octx.fillStyle = 'rgba(' + col + ',' + Math.min(1, DOT_A[b2] * am) + ')';
       octx.fill(dots[b2]);
     }
-    octx.fillStyle = 'rgba(' + GOLD + ',0.12)';
+    octx.fillStyle = 'rgba(' + col + ',0.12)';
     octx.fill(glow);
   }
 
@@ -196,7 +199,7 @@
         ctx.drawImage(off, bx, by, bw, bh, bx, by, bw, bh);
         // faint warm glow at the centre of the lens
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        ctx.globalCompositeOperation = 'lighter';
+        ctx.globalCompositeOperation = document.documentElement.dataset.theme === 'light' ? 'source-over' : 'lighter';
         var cg = ctx.createRadialGradient(lens.x, lens.y, 0, lens.x, lens.y, R * 0.6);
         cg.addColorStop(0, 'rgba(' + GOLD + ',0.05)');
         cg.addColorStop(1, 'rgba(' + GOLD + ',0)');
