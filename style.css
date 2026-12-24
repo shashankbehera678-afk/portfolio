@@ -150,3 +150,8 @@ html.m-lock,html.m-lock body{overflow:hidden}
 html[data-theme="light"] .m-menu{background:rgba(246,249,245,.97)}
 }
 @media(max-width:760px){#work,#about,#contact{scroll-margin-top:84px}}
+
+/* drawn arrows: the same on every device (iPhones turned the text arrows into emoji) */
+.arr{display:inline-block;width:.95em;height:.95em;vertical-align:-.12em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.round-link b .arr,.contact-btn b .arr,.m-li b .arr{width:1em;height:1em;vertical-align:middle;stroke-width:1.8}
+.project-arrow .arr{width:16px;height:16px}
