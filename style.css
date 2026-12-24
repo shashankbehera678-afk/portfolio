@@ -111,3 +111,8 @@ button.resume{transition:color .2s,border-color .2s,background .2s}
 .socials a:hover,.socials a:focus-visible{background:var(--green);border-color:var(--green);color:#04130d;outline:none}
 html[data-theme="light"] .socials a:hover,html[data-theme="light"] .socials a:focus-visible{color:#fff}
 html[data-theme="light"] .side-bottom .connect-label{color:var(--green)}
+/* LinkedIn: blue round logo by default, theme green on hover */
+.socials a.li-btn,html[data-theme="light"] .socials a.li-btn{width:38px;height:38px;background:#0a66c2;border-color:#0a66c2;color:#fff}
+.socials a.li-btn .li-ico{width:17px;height:17px;display:block;transform:translateY(-.5px)}
+.socials a.li-btn:hover,.socials a.li-btn:focus-visible{background:var(--green);border-color:var(--green);color:#04130d}
+html[data-theme="light"] .socials a.li-btn:hover,html[data-theme="light"] .socials a.li-btn:focus-visible{background:var(--green);border-color:var(--green);color:#fff}
