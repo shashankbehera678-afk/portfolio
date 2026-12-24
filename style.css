@@ -119,3 +119,34 @@ html[data-theme="light"] .side-bottom .connect-label{color:var(--green)}
 html[data-theme="light"] .socials a.li-btn:hover,html[data-theme="light"] .socials a.li-btn:focus-visible{background:var(--green);border-color:var(--green);color:#fff}
 
 @media(max-width:760px){.bento{grid-template-rows:auto}.hero-main{min-height:470px}}
+
+/* ---------- phone header + hamburger menu ---------- */
+.menu-btn,.m-menu{display:none}
+@media(max-width:760px){
+.sidebar{position:sticky;top:0;z-index:15}
+.sidebar .side-nav{display:none}
+.profile h2{font-size:15.5px;line-height:1.2;letter-spacing:-.2px}
+.avatar{width:46px;height:46px}
+.menu-btn{display:flex;flex-direction:column;justify-content:center;gap:5px;margin-left:auto;width:42px;height:42px;padding:0 11px;border:1px solid var(--line);border-radius:50%;background:transparent;cursor:pointer}
+.menu-btn span{display:block;height:1.6px;border-radius:2px;background:var(--text)}
+.menu-btn span:nth-child(2){width:70%;margin-left:auto}
+.m-menu{display:flex;flex-direction:column;position:fixed;inset:0;z-index:40;padding:18px 20px calc(26px + env(safe-area-inset-bottom,0px));background:rgba(7,11,9,.97);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);opacity:0;transform:translateY(-8px);transition:opacity .28s ease,transform .28s ease}
+.m-menu[hidden]{display:none}
+.m-menu.open{opacity:1;transform:none}
+.m-menu-top{display:flex;align-items:center;justify-content:space-between;min-height:48px}
+.m-menu-name{font:600 15.5px/1.2 var(--display);color:var(--text)}
+.m-close{position:relative;width:42px;height:42px;border:1px solid var(--line);border-radius:50%;background:transparent;cursor:pointer}
+.m-close span{position:absolute;left:12px;right:12px;top:50%;height:1.6px;border-radius:2px;background:var(--text);transform:rotate(45deg)}
+.m-close span+span{transform:rotate(-45deg)}
+.m-links{display:flex;flex-direction:column;margin:auto 0;padding:20px 0}
+.m-links a{display:flex;align-items:baseline;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);font:600 40px/1.05 var(--display);letter-spacing:-1.5px;color:var(--text)}
+.m-links a small{font:600 11px var(--font);letter-spacing:1.5px;color:var(--green)}
+.m-links a:active{color:var(--green)}
+.m-connect small{display:block;font-size:11px;letter-spacing:1.7px;color:#8b9b91;font-weight:700;margin-bottom:12px}
+.m-li{display:flex;align-items:center;gap:12px;padding:14px 18px;border-radius:16px;background:#0a66c2;color:#fff;font-weight:600;font-size:15px}
+.m-li svg{width:20px;height:20px}
+.m-li b{margin-left:auto;font-size:18px}
+html.m-lock,html.m-lock body{overflow:hidden}
+html[data-theme="light"] .m-menu{background:rgba(246,249,245,.97)}
+}
+@media(max-width:760px){#work,#about,#contact{scroll-margin-top:84px}}
