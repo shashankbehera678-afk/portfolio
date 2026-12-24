@@ -206,13 +206,18 @@
     'backdrop-filter:blur(8px);opacity:0;transition:opacity .6s ease;pointer-events:none;animation:i3dPulse 2.4s ease-in-out infinite}' +
     '.i3d-hint.show{opacity:1}@keyframes i3dPulse{50%{border-color:rgba(120,255,190,.5)}}' +
     '.i3d-wave{position:fixed;inset:0;width:100%;height:100%;z-index:101;pointer-events:none}';
+  // phones: just the sound icon and Skip, clear of the browser toolbar and the home bar
+  css.textContent +=
+    '@media (max-width:600px){.i3d-ui{right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));gap:8px}' +
+    '.i3d-vol{display:none!important}.i3d-ui button{padding:10px 14px;font-size:11px;letter-spacing:.12em}' +
+    '.i3d-ui .i3d-snd{width:36px;height:34px}.i3d-hint{bottom:calc(68px + env(safe-area-inset-bottom,0px));white-space:nowrap}}';
   document.head.appendChild(css);
 
   var wrap = document.createElement('div');
   wrap.className = 'i3d';
   var frame = document.createElement('iframe');
   var small = Math.min(innerWidth, innerHeight) < 500;
-  frame.src = 'intro3d/?v=20261225a&ui=0&theme=' + (day ? 'light' : 'dark') + (small ? '&quality=low' : '');
+  frame.src = 'intro3d/?v=20261225e&ui=0&theme=' + (day ? 'light' : 'dark') + (small ? '&quality=low' : '');
   frame.setAttribute('title', 'Intro animation');
   frame.setAttribute('aria-hidden', 'true');
   frame.tabIndex = -1;
@@ -340,5 +345,6 @@
       setTimeout(function () { finish(true); }, 45000);       // safety net only (the intro ends itself at ~16 s)
     } else if (d.type === 'intro3d-sfx') play(d.name, d.p);
     else if (d.type === 'intro3d-done') finish(false, d.waveT);
+    else if (d.type === 'intro3d-fail') finish(true, 0, true);      // 3D dropped by the browser: show the page, retry next visit
   });
 })();

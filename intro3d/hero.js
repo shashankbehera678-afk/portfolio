@@ -9,7 +9,7 @@ const V3 = THREE.Vector3, Q = THREE.Quaternion;
 export const HERO_SCALE = 1.78 / 0.981;          // the model is 0.981 units tall → 1.78 m
 
 export async function loadHero() {
-  const g = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync('model/web/hero.glb');
+  const g = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(new URLSearchParams(location.search).get('quality') === 'low' ? 'model/web/hero-m.glb' : 'model/web/hero.glb');
   const model = g.scene;
   model.traverse(o => {
     if (o.isMesh) {

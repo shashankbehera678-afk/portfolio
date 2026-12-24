@@ -1,8 +1,8 @@
 // Phase 2–3: character + master timeline (walk in → pull chair → sit → roll in → pull cord → type).
 // ?t=9.7 freezes the timeline at that second (for checking a frame). ?room=only shows just the room.
 import * as THREE from 'three';
-import { room } from './room.js?v=20261225a';
-import { loadHero, HERO_SCALE } from './hero.js?v=20261225a';
+import { room } from './room.js?v=20261225e';
+import { loadHero, HERO_SCALE } from './hero.js?v=20261225e';
 
 const q = new URLSearchParams(location.search);
 const V3 = THREE.Vector3;
@@ -178,6 +178,8 @@ async function start() {
   // ---------- camera ----------
   const SCR = room.screen.getWorldPosition(new V3());
   const SCW = room.L.monitor.w - 0.014, SCH = room.L.monitor.h - 0.03, END_VFOV = 50;
+  // tall phone screens: crop the sides instead of shrinking the room into a strip in the middle
+  const MAX_VFOV = 64;
   const CAM = {
     wide: { pos: new V3(0, 1.05, 2.9), look: new V3(0, 1.0, -2), hfov: 58 },
     wideIn: { pos: new V3(0, 1.05, 2.55), look: new V3(0, 1.0, -2), hfov: 58 },
@@ -199,7 +201,7 @@ async function start() {
     camera.lookAt(vlerp(CAM.shoulder.look, SCR, sm(k * 1.15)));
     const asp = innerWidth / innerHeight;
     const v0 = THREE.MathUtils.radToDeg(2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(CAM.shoulder.hfov / 2)) / asp));
-    camera.fov = lerp(Math.max(v0, 24), END_VFOV, sm(k));
+    camera.fov = lerp(Math.min(Math.max(v0, 24), MAX_VFOV), END_VFOV, sm(k));
     camera.aspect = asp;
     camera.updateProjectionMatrix();
   }
@@ -207,7 +209,7 @@ async function start() {
     camera.position.copy(vlerp(a.pos, b.pos, k));
     camera.lookAt(vlerp(a.look, b.look, k));
     const hf = THREE.MathUtils.degToRad(lerp(a.hfov, b.hfov, k)), asp = innerWidth / innerHeight;
-    camera.fov = Math.max(THREE.MathUtils.radToDeg(2 * Math.atan(Math.tan(hf / 2) / asp)), 24);
+    camera.fov = Math.min(Math.max(THREE.MathUtils.radToDeg(2 * Math.atan(Math.tan(hf / 2) / asp)), 24), MAX_VFOV);
     camera.aspect = asp;
     camera.updateProjectionMatrix();
   }

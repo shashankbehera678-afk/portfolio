@@ -117,3 +117,5 @@ html[data-theme="light"] .side-bottom .connect-label{color:var(--green)}
 .socials a.li-btn .li-ico{width:17px;height:17px;display:block;transform:translateY(-.5px)}
 .socials a.li-btn:hover,.socials a.li-btn:focus-visible{background:var(--green);border-color:var(--green);color:#04130d}
 html[data-theme="light"] .socials a.li-btn:hover,html[data-theme="light"] .socials a.li-btn:focus-visible{background:var(--green);border-color:var(--green);color:#fff}
+
+@media(max-width:760px){.bento{grid-template-rows:auto}.hero-main{min-height:470px}}

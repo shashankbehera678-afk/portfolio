@@ -34,6 +34,11 @@ renderer.toneMappingExposure = 1.3;
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 document.body.appendChild(renderer.domElement);
+// if the browser drops the 3D context (phones with little graphics memory), tell the page so it shows the portfolio
+renderer.domElement.addEventListener('webglcontextlost', e => {
+  e.preventDefault();
+  try { if (parent !== window) parent.postMessage({ type: 'intro3d-fail' }, location.origin); } catch (err) {}
+});
 
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x000000);
@@ -645,7 +650,7 @@ room.chairInfo = { seatY: 0.48, seatZ: 0.06, grip: [0.16, 0.98, 0.25] };
 if (TRIPO) {
   const ld = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
   const prep = (o) => o.traverse(m => { if (m.isMesh) { m.castShadow = m.receiveShadow = true; if (m.material) m.material.envMapIntensity = 0.25; } });
-  const [rg, cg] = await Promise.all([ld.loadAsync('model/web/room.glb'), ld.loadAsync('model/web/chair.glb')]);
+  const [rg, cg] = await Promise.all([ld.loadAsync(`model/web/room${LOW ? '-m' : ''}.glb`), ld.loadAsync(`model/web/chair${LOW ? '-m' : ''}.glb`)]);
   // cut the cord baked into the Tripo shade (our own pull cord replaces it): drop triangles inside its box
   rg.scene.updateMatrixWorld(true);
   rg.scene.traverse(m => {
