@@ -271,10 +271,11 @@
 
   // ============ finish: hand over through the golden wave ============
   var finished = false, started = false;
-  function finish(skipped, waveT) {
+  function finish(skipped, waveT, timedOut) {
     if (finished) return;
     finished = true;
-    markSeen(); dropCover(); paint();
+    if (!timedOut) markSeen();             // a load that timed out gets another try next visit
+    dropCover(); paint();
     removeEventListener('keydown', onKey);
     fadeOutAll(skipped ? 0.4 : 1.6);
     if (!skipped && window.GoldField) {
@@ -324,8 +325,8 @@
   // load the shared wave drawing used for the hand-over
   var gs = document.createElement('script'); gs.src = 'gold-field.js?v=20261224g'; document.head.appendChild(gs);
 
-  // if the 3D scene has not started within 8 s (no WebGL, CDN blocked...), show the page
-  var startTimer = setTimeout(function () { finish(true); }, 8000);
+  // if the 3D scene has not started within 20 s (slow connection, no WebGL, CDN blocked...), show the page
+  var startTimer = setTimeout(function () { finish(true, 0, true); }, 20000);
   addEventListener('message', function (e) {
     if (e.origin !== location.origin || !e.data || finished) return;
     var d = e.data;
