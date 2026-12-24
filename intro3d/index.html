@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Intro 3D – Phase 1 room</title>
+<style>
+  html,body{margin:0;height:100%;background:#000;overflow:hidden;font:13px/1.3 system-ui,sans-serif}
+  canvas{display:block}
+  #dbg{position:fixed;left:12px;bottom:12px;display:flex;gap:6px;z-index:2}
+  #dbg button{background:#111a16;color:#cfe;border:1px solid #234;border-radius:16px;padding:6px 12px;cursor:pointer}
+  #dbg button.on{background:#00d99a;color:#04130d;border-color:#00d99a}
+</style>
+<script type="importmap">
+{"imports":{
+  "three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+}}
+</script>
+</head>
+<body>
+<div id="dbg">
+  <button data-k="bulb">Bulb</button>
+  <button data-k="monitor">Monitor</button>
+  <button data-k="view">Over-shoulder view</button>
+</div>
+<script src="../gold-field.js"></script><script type="module" src="intro.js?v=20261225a"></script>
+</body>
+</html>
