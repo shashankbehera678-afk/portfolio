@@ -104,3 +104,10 @@ html[data-theme="light"] .sidebar{background:rgba(248,251,249,.62)}
 html[data-theme="light"] .theme-toggle:hover,html[data-theme="light"] .theme-toggle:focus-visible,html[data-theme="light"] .sound-toggle:hover,html[data-theme="light"] .sound-toggle:focus-visible,html[data-theme="light"] button.resume:hover,html[data-theme="light"] button.resume:focus-visible{background:var(--green);border-color:var(--green);color:#fff}
 button.resume{transition:color .2s,border-color .2s,background .2s}
 .sound-toggle{transition:color .2s,border-color .2s,background .2s}
+/* Connect: divider line above, label in the brand green */
+.side-bottom{border-top:1px solid var(--line);padding-top:18px}
+.side-bottom .connect-label{color:var(--green)}
+.socials a{transition:background .2s,border-color .2s,color .2s}
+.socials a:hover,.socials a:focus-visible{background:var(--green);border-color:var(--green);color:#04130d;outline:none}
+html[data-theme="light"] .socials a:hover,html[data-theme="light"] .socials a:focus-visible{color:#fff}
+html[data-theme="light"] .side-bottom .connect-label{color:var(--green)}
