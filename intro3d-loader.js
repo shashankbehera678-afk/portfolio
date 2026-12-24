@@ -19,7 +19,8 @@
   var seen = false;
   try { seen = localStorage.getItem(KEY) === '1'; } catch (e) {}
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (never || (!force && (seen || reduce))) { dropCover(); return; }
+  function unlockScroll() { root.classList.remove('i3d-lock'); }
+  if (never || (!force && (seen || reduce))) { dropCover(); unlockScroll(); return; }
   function markSeen() { try { localStorage.setItem(KEY, '1'); } catch (e) {} }
   var day = root.dataset.theme === 'light';
 
@@ -275,7 +276,7 @@
     if (finished) return;
     finished = true;
     if (!timedOut) markSeen();             // a load that timed out gets another try next visit
-    dropCover(); paint();
+    dropCover(); unlockScroll(); paint();
     removeEventListener('keydown', onKey);
     fadeOutAll(skipped ? 0.4 : 1.6);
     if (!skipped && window.GoldField) {
