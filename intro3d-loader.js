@@ -260,7 +260,14 @@
   });
   ui.addEventListener('pointerdown', function (e) { e.stopPropagation(); });
   wrap.addEventListener('pointerdown', unlock);
-  if (soundOn) audio();        // may start suspended until the first tap
+  // sound is on by default: try to start at once (works where the browser allows autoplay for this site),
+  // otherwise it starts on the visitor's first tap, click or key press anywhere on the page
+  ['pointerdown', 'touchend', 'mousedown', 'click'].forEach(function (ev) { addEventListener(ev, unlock, { capture: true, passive: true }); });
+  if (soundOn) {
+    audio();
+    if (ac && ac.state !== 'running') ac.resume().then(function () { if (started) play('ambience'); paint(); }).catch(function () {});
+    if (ac) ac.onstatechange = function () { if (ac.state === 'running' && started && soundOn) play('ambience'); paint(); };
+  }
 
   // ============ finish: hand over through the golden wave ============
   var finished = false, started = false;
